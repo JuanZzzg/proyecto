@@ -2,7 +2,7 @@ SIZE = 8
 WHITE = "w"   
 BLACK = "b"   
 DRAW = "draw"
-MAX_QUIET_PLIES = 80
+MAX_QUIET_PLIES = 40
 
 
 def opposite(player):
@@ -118,7 +118,7 @@ class Game:
     def _jump_moves(self, r, c):
         piece = self.board[r][c]
         results = []
-        self.board[r][c] = None        
+        self.board[r][c] = None         
         try:
             self._dfs(r, c, piece, [(r, c)], [], results)
         finally:
@@ -155,7 +155,7 @@ class Game:
             self.board[cr][cc] = None
         crowned = was_man and er == promotion_row(owner(piece))
         self.board[er][ec] = piece.upper() if crowned else piece
-        if move.is_capture or crowned or was_man:
+        if move.is_capture or crowned:
             self.quiet_plies = 0
         else:
             self.quiet_plies += 1
