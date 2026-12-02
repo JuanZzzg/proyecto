@@ -4,8 +4,8 @@ import sys
 import pygame
 
 from game import Game, WHITE, BLACK
-from ai import CheckersAI
-from board import Renderer
+from opponent import CheckersAI
+from ui import Renderer
 
 FPS = 60
 AI_DELAY_MS = 500
@@ -25,6 +25,7 @@ class App:
         self.prefix = []         
         self.last_move = None
         self.result = None
+        self.ai_info = None
         self.ai_ready_at = None  
 
     def handle_click(self, pos):
@@ -73,6 +74,7 @@ class App:
             self.ai.record_move(move)
         else:
             move = self.ai.play_turn(self.game)
+            self.ai_info = self.ai.last_info
 
         self.last_move = move
         self.after_move()
@@ -114,7 +116,7 @@ class App:
             self.targets(),
             self.last_move,
             self.status(),
-            None,               
+            self.ai_info if self.level == 2 else None,
             LEVELS[self.level],
             self.ai_ready_at is not None,
             self.result,
