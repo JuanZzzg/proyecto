@@ -19,7 +19,19 @@ BLACK_PIECE = (35, 35, 35)
 
 
 class Renderer:
+    """
+    Handles the visual representation of the checkers game.
+
+    This class is responsible for drawing the board, pieces, information
+    panel, possible moves, and game results using Pygame.
+    """
     def __init__(self):
+        """
+        Initializes Pygame and creates the game window.
+
+        Returns: None
+        """
+
         pygame.init()
         pygame.display.set_caption("Checkers - Computer Sciences I")
         self.screen = pygame.display.set_mode((WIDTH, HEIGHT))
@@ -29,6 +41,16 @@ class Renderer:
 
     @staticmethod
     def square_at(pos):
+        """
+        Converts a pixel position into a board square.
+
+        Args:
+            pos: The mouse position in pixels (x, y).
+
+        Returns:
+            A tuple containing the row and column, or None if the
+            position is outside the board.
+        """
         x, y = pos
         if 0 <= x < BOARD_PX and 0 <= y < BOARD_PX:
             return y // CELL, x // CELL
@@ -36,10 +58,36 @@ class Renderer:
 
     @staticmethod
     def _center(r, c):
+        """
+        Calculates the pixel coordinates of a square's center.
+
+        Args:
+            r: The row of the square.
+            c: The column of the square.
+
+        Returns:
+            A tuple containing the center coordinates (x, y).
+        """
         return c * CELL + CELL // 2, r * CELL + CELL // 2
 
     def draw(self, game, prefix, targets, last_move, status, ai_info,
              level_name, thinking, result):
+            """
+        Draws all visual elements of the current game state.
+
+        Args:
+            game: The current game object.
+            prefix: The squares selected during the current move.
+            targets: The available destination squares.
+            last_move: The most recently completed move.
+            status: The current game status message.
+            ai_info: Information about the AI's last decision.
+            level_name: The selected AI difficulty level.
+            thinking: Indicates whether the AI is thinking.
+            result: The game result, or None if the game is ongoing.
+
+        Returns: None
+        """
         self.screen.fill(BG)
         self._draw_board(last_move, prefix, targets)
         self._draw_pieces(game)
@@ -49,6 +97,16 @@ class Renderer:
         pygame.display.flip()
 
     def _draw_board(self, last_move, prefix, targets):
+        """
+        Draws the checkers board and highlights relevant squares.
+
+        Args:
+            last_move: The most recently completed move.
+            prefix: The squares selected during the current move.
+            targets: The available destination squares.
+
+        Returns: None
+        """
         for r in range(SIZE):
             for c in range(SIZE):
                 color = DARK if (r + c) % 2 else LIGHT
@@ -62,6 +120,14 @@ class Renderer:
             pygame.draw.circle(self.screen, SELECT, self._center(r, c), 12)
 
     def _draw_pieces(self, game):
+        """
+        Draws all pieces on the board.
+
+        Args:
+            game: The current game object containing the board state.
+
+        Returns: None
+        """
         for r in range(SIZE):
             for c in range(SIZE):
                 p = game.board[r][c]
@@ -76,6 +142,18 @@ class Renderer:
                     pygame.draw.circle(self.screen, (230, 190, 40), (cx, cy), CELL // 4, 4)
 
     def _draw_panel(self, game, status, ai_info, level_name, thinking):
+        """
+        Draws the information panel below the board.
+
+        Args:
+            game: The current game object.
+            status: The current game status message.
+            ai_info: Information about the AI's last decision.
+            level_name: The selected AI difficulty level.
+            thinking: Indicates whether the AI is thinking.
+
+        Returns: None
+        """
         y0 = BOARD_PX + 8
         wm, wk = game.count(WHITE)
         bm, bk = game.count(BLACK)
@@ -93,9 +171,29 @@ class Renderer:
                    12, y0 + 116, self.small, HINT)
 
     def _text(self, msg, x, y, font, color):
+        """
+        Renders and displays a text message on the screen.
+
+        Args:
+            msg: The text message to display.
+            x: The horizontal position of the text.
+            y: The vertical position of the text.
+            font: The font used to render the message.
+            color: The color of the text.
+
+        Returns: None
+        """
         self.screen.blit(font.render(msg, True, color), (x, y))
 
     def _draw_result(self, result):
+        """
+        Displays an overlay indicating the final game result.
+
+        Args:
+            result: The winner or draw result.
+
+        Returns: None
+        """
         overlay = pygame.Surface((BOARD_PX, BOARD_PX), pygame.SRCALPHA)
         overlay.fill((0, 0, 0, 150))
         self.screen.blit(overlay, (0, 0))
